@@ -1,0 +1,29 @@
+---
+description: Solution Design for Salesforce. Activates when the user requests solution design, object-model design, data-model architecture, automation design (Flow/Apex/Approval choice at conceptual level), integration design, or sharing/security model decisions. Produces plan/20-sd.md. Requires plan/10-ux.md as prerequisite.
+---
+
+# Rule: Solution Design
+
+When this rule activates:
+
+1. Confirm project context is loaded (`@plan/00-context.md`).
+2. Read the flow diagram: `@plan/flow.mmd`.
+3. **Require UX output as input.** Read `@plan/10-ux.md`. If it does not exist, stop and ask the user to run the UX rule first — SD without UX inverts the dependency direction.
+4. Read the primary SD skill:
+   `@awesome-sf-skills/english/solution-design-patterns/SKILL.md`
+   Optionally consult, depending on the flow:
+   - `@awesome-sf-skills/english/api-led-connectivity-architecture/SKILL.md` (heavy integration)
+   - `@awesome-sf-skills/english/event-driven-architecture/SKILL.md` (async / Platform Events)
+   - `@awesome-sf-skills/english/salesforce-erd-and-diagramming/SKILL.md` (draft ERD here, finalized in TD)
+   If `@` resolution fails, fall back to absolute paths under `C:/Mimun/salesforce-skills/awesome-sf-skills/english/`.
+5. Produce `plan/20-sd.md` covering:
+   - Object model: custom objects, relationships (master-detail vs lookup), key fields per object
+   - Automation choice per decision node from `plan/flow.mmd` — at conceptual level (Flow/Apex/Validation/Approval). Final primitive choice happens in TD.
+   - Sharing model conceptually (private / public read / parent-controlled / Apex managed)
+   - Integration design: Workato recipes if applicable, sync vs async pattern per integration
+   - Data volume implications: which objects scale, where storage / row limits become relevant
+6. **Cross-reference every screen from `10-ux.md`** to the objects/fields that back it. Every field listed in a UX screen must exist in the SD object model.
+7. Stop. Do not proceed to TD.
+8. Report open SD questions that block TD.
+
+If the UX plan implies an object or field that violates an `00-context.md` constraint (e.g., edition feature not in scope), flag it as a blocking question — do not silently re-design.

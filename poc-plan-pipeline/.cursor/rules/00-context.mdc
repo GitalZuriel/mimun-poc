@@ -1,0 +1,12 @@
+---
+description: Always-loaded anchor that pulls binding project context from plan/00-context.md into every chat.
+alwaysApply: true
+---
+
+# Project Context Anchor
+
+Before any planning task, load `@plan/00-context.md`. It contains the binding constraints for this project: Salesforce edition, active Clouds, integration platform, scale targets, NFRs, regulatory scope, and stakeholder decisions already made.
+
+Every artifact produced under `plan/` (UX, SD, TD) MUST reflect those constraints. If a planning request implies violating one, raise it explicitly rather than silently working around it.
+
+If `plan/00-context.md` is unfilled (contains template placeholder text), stop and ask the user to fill it in before producing any planning output.

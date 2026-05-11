@@ -1,0 +1,25 @@
+---
+description: Technical Design for Salesforce. Activates when the user requests technical design, Apex-vs-Flow concrete decisions, NFR mapping to governor limits, ADR creation, ERD finalization, security model concretization, governor-limit headroom analysis, or environment/deployment strategy. Produces plan/30-td.md. Requires plan/10-ux.md AND plan/20-sd.md.
+---
+
+# Rule: Technical Design
+
+When this rule activates:
+
+1. Confirm project context is loaded (`@plan/00-context.md`).
+2. **Require both UX and SD outputs.** Read `@plan/10-ux.md` and `@plan/20-sd.md`. If either is missing or visibly incomplete (open TODOs, unresolved blocking questions), stop and ask the user.
+3. Read the TD-Plan skill:
+   `@plan-pipeline-skills/technical-design-plan/SKILL.md`
+   If `@` resolution fails: `C:/Mimun/salesforce-skills/plan-pipeline-skills/technical-design-plan/SKILL.md`
+4. The TD skill is an orchestrator that composes other skills. Be ready to read:
+   - `@awesome-sf-skills/english/nfr-definition-for-salesforce/SKILL.md`
+   - `@awesome-sf-skills/english/architecture-decision-records/SKILL.md`
+   - `@awesome-sf-skills/english/salesforce-erd-and-diagramming/SKILL.md`
+   - `@awesome-sf-skills/english/security-architecture-review/SKILL.md`
+   - `@awesome-sf-skills/english/well-architected-review/SKILL.md`
+   - Additionally if applicable: `salesforce-shield-architecture`, `api-led-connectivity-architecture`, `event-driven-architecture`.
+5. Produce `plan/30-td.md` per the TD skill output structure: NFR register, finalized ERD, automation primitive map (with headroom), ADRs, concrete security model (OWD/PSG/FLS), governor-limit headroom analysis, environment/deployment strategy, Well-Architected review summary, risk register.
+6. Cross-reference every SD decision to a specific Salesforce primitive and document headroom.
+7. Stop. Report unresolved TD risks and recommend the next step (POC scope, deep-dive needed, etc.).
+
+If governor-limit headroom calculation shows < 25% for any operation at 3-year scale, surface as a **Build-stopper**, not a warning.

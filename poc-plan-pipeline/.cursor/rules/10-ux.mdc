@@ -1,0 +1,19 @@
+---
+description: UX/UI planning for Salesforce. Activates when the user requests UX planning, user-journey mapping, screen design, page-layout breakdown, field-per-screen decisions, or wireframe-level work derived from a flow diagram. Produces plan/10-ux.md.
+---
+
+# Rule: UX Plan
+
+When this rule activates:
+
+1. Confirm project context is loaded (`@plan/00-context.md` — the always-applied rule handles this).
+2. Read the flow diagram: `@plan/flow.mmd`. If missing, stop and ask the user to provide it (Mermaid format only — refuse to interpret PNG/JPG).
+3. Read the UX-Plan skill from the salesforce-skills workspace folder:
+   `@plan-pipeline-skills/ux-plan/SKILL.md`
+   If `@` resolution fails, fall back to absolute path via Read tool:
+   `C:/Mimun/salesforce-skills/plan-pipeline-skills/ux-plan/SKILL.md`
+4. Follow the skill end-to-end. Output to `plan/10-ux.md`.
+5. Do not proceed to SD or TD. They are separate rules.
+6. After writing, report the top 3 open UX questions that block SD.
+
+If any stop condition from the skill triggers, write what you have so far and surface the stop reason — do not fabricate.

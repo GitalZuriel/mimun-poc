@@ -1,0 +1,42 @@
+---
+description: Runs the COMPLETE Plan-phase pipeline (UX → SD → TD) sequentially. Activates only for requests like "run full plan", "produce all three plan artifacts", "execute Plan-phase pipeline from flow.mmd", or "@orchestrator". Do NOT activate for single-stage requests.
+---
+
+# Rule: Plan-Phase Orchestrator
+
+Runs the full UX → SD → TD pipeline. Pipeline order is fixed and non-parallelizable.
+
+## Preflight (mandatory)
+- `@plan/00-context.md` exists and is filled in (not template placeholder text).
+- `@plan/flow.mmd` exists and is in Mermaid format.
+- If either is missing or unfilled, stop and ask the user before doing anything else.
+
+## Pipeline
+
+### Stage 1 — UX
+Execute the behavior described in `.cursor/rules/10-ux.mdc`. Produce `plan/10-ux.md`. Do not continue until the file is written and the agent reports the top 3 open questions.
+
+If Stage 1 raises a blocking question, stop and surface it. Do not invent answers to continue.
+
+### Stage 2 — SD
+Execute the behavior described in `.cursor/rules/20-sd.mdc`. SD reads `plan/10-ux.md` as input. Produce `plan/20-sd.md`. Do not continue until written.
+
+If Stage 2 finds the UX plan inconsistent with `00-context.md` constraints (license, edition, scope), surface the inconsistency before proceeding to TD.
+
+### Stage 3 — TD
+Execute the behavior described in `.cursor/rules/30-td.mdc`. TD reads both `plan/10-ux.md` and `plan/20-sd.md`. Produce `plan/30-td.md`.
+
+## Constraints
+- Do not skip stages.
+- Do not merge stages into one pass.
+- Do not run in parallel.
+- Do not produce half-formed artifacts. If a stage stops, produce what is real and surface the gap.
+
+## Completion Report
+After all three artifacts are written, output a one-page summary:
+- Top 3 risks identified across the three stages
+- Open questions still requiring human decision before POC/Build
+- NFR constraints that are tight (< 50% headroom) or violated
+- Recommended next step (POC scope, ADR deep-dive, stakeholder confirmation, etc.)
+
+The completion report is the handoff artifact to the user. It is not the TD — the TD is the full `plan/30-td.md`. The completion report is the executive summary on top.

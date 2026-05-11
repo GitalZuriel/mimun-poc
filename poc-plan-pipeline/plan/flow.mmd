@@ -1,0 +1,33 @@
+%% Example flow — replace with the actual flow exported from draw.io / Lucid / Visio
+%% Mermaid format only. Mermaid flowchart syntax: https://mermaid.js.org/syntax/flowchart.html
+
+flowchart TD
+    Start([Customer initiates contact]) --> Channel{Channel?}
+    Channel -->|Portal| PortalAuth[Authenticate via Experience Cloud]
+    Channel -->|Email| EmailParse[Email-to-Case auto-creates Case]
+    Channel -->|Phone| AgentScreen[Open Service Console]
+
+    PortalAuth --> CaseForm[Submit Case Form]
+    EmailParse --> AutoCat{Auto-categorize confident?}
+    AgentScreen --> ManualCat[Agent enters category]
+
+    CaseForm --> Priority{Priority = High?}
+    AutoCat -->|Yes| Priority
+    AutoCat -->|No| ManualCat
+    ManualCat --> Priority
+
+    Priority -->|Yes| Tier2[Route to Tier-2 queue]
+    Priority -->|No| StandardSLA[Standard SLA routing]
+
+    Tier2 --> Ack[Send acknowledgment to customer]
+    StandardSLA --> Ack
+
+    Ack --> AgentWork[Agent works the Case]
+    AgentWork --> Resolve{Resolved?}
+    Resolve -->|Yes| Close[Close Case + CSAT survey]
+    Resolve -->|No, escalate| Escalation[Escalate to Tier-3]
+    Resolve -->|No, awaiting customer| WaitCust[Set status: Waiting on Customer]
+
+    WaitCust --> AgentWork
+    Close --> End([End])
+    Escalation --> Tier2
